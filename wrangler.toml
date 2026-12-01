@@ -1,0 +1,16 @@
+name = "afkbot"
+main = "worker.js"
+compatibility_date = "2026-08-04"
+compatibility_flags = ["nodejs_compat"]
+
+[observability]
+enabled = true
+
+[durable_objects]
+bindings = [
+  { name = "AFKBOT", class_name = "AFKBot" }
+]
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["AFKBot"]
